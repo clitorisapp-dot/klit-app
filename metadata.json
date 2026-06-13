@@ -1,0 +1,8 @@
+{
+  "name": "Clit.",
+  "description": "Interactive Women's Health & Phase Alignment Guide. Optimize your nutrition, exercise, and lifestyle synced with your natural hormonal cycle.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

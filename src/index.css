@@ -1,0 +1,161 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=JetBrains+Mono:wght@400;500&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: 'Inter', ui-sans-serif, system-ui, sans-serif;
+  --font-serif: 'Playfair Display', Georgia, serif;
+  --font-mono: 'JetBrains Mono', monospace;
+  
+  --color-bg-deep: #e6dad8;
+  --color-bg-main: #fcfbfb;
+  --color-brand-rose: #c9536a;
+  --color-brand-rose-light: #e07a90;
+  --color-brand-purple: #8b4baa;
+  --color-brand-orange: #e07a5f;
+  --color-cov: #d69e2e;
+  --color-cfe: #468e82;
+  --color-clu: #8b4baa;
+  --color-txt-main: #2b1b1e;
+  --color-txt-muted: #6e585c;
+  --color-txt-dim: #b09da1;
+}
+
+@layer base {
+  body {
+    @apply antialiased bg-[#e6dad8] text-[#2b1b1e] selection:bg-[#c9536a]/15 font-sans;
+  }
+}
+
+/* Custom premium glows to match user HTML design */
+.bg-glow-purple {
+  background: radial-gradient(circle at top left, rgba(139, 75, 170, 0.06) 0%, transparent 70%);
+}
+
+.bg-glow-rose {
+  background: radial-gradient(circle at bottom right, rgba(201, 83, 106, 0.05) 0%, transparent 70%);
+}
+
+/* Translucent cards style revised for Soft Cashmere Theme */
+.premium-card {
+  @apply bg-white/95 border border-[#2b1b1e]/[0.08] rounded-2xl p-4.5 backdrop-blur-md transition-all duration-305 hover:border-[#c9536a]/30 hover:bg-white shadow-xs hover:shadow-md;
+}
+
+/* Slim scrollbars matching user design */
+::-webkit-scrollbar {
+  width: 4px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(43, 27, 30, 0.12);
+  border-radius: 2px;
+}
+
+/* Form inputs for active trackers in Light Soft Theme */
+input, select, textarea {
+  background-color: #ffffff !important;
+  color: #2b1b1e !important;
+  border: 1px solid rgba(43, 27, 30, 0.12) !important;
+}
+input:focus, select:focus, textarea:focus {
+  border-color: #c9536a !important;
+  outline: none !important;
+  box-shadow: 0 0 0 3px rgba(201, 83, 106, 0.1) !important;
+}
+
+/* Custom date picker indicator styling for light theme */
+input[type="date"]::-webkit-calendar-picker-indicator {
+  opacity: 0.6;
+}
+
+/* Text colors are overridden to be legible on the solid white backgrounds */
+[class*="text-[#f0e6ff]"],
+[class*="text-white"]:not(.text-white\/40):not(.text-white\/20):not(.text-white\/60),
+[class*="text-slate-100"],
+[class*="text-slate-200"],
+[class*="text-stone-100"],
+[class*="text-teal-50"] {
+  color: #2b1b1e !important;
+}
+
+[class*="text-[#a89bc2]"],
+[class*="text-slate-300"],
+[class*="text-stone-300"],
+[class*="text-gray-300"],
+.text-white\/90,
+.text-white\/80,
+.text-white\/70 {
+  color: #6e585c !important;
+}
+
+/* Ensure specifically colored light text on dark background becomes readable on white background */
+[class*="text-emerald-300"], [class*="text-emerald-400"] {
+  color: #047857 !important; /* Tailwind emerald-700 */
+}
+[class*="text-violet-300"], [class*="text-violet-400"] {
+  color: #5b21b6 !important; /* Tailwind violet-800 */
+}
+[class*="text-sky-300"], [class*="text-sky-400"] {
+  color: #0369a1 !important; /* Tailwind sky-700 */
+}
+[class*="text-rose-300"], [class*="text-rose-400"] {
+  color: #be123c !important; /* Tailwind rose-700 */
+}
+[class*="text-amber-300"], [class*="text-amber-400"] {
+  color: #b45309 !important; /* Tailwind amber-700 */
+}
+[class*="text-[#70c1b3]"] {
+  color: #0f766e !important; /* Tailwind teal-700 */
+}
+[class*="text-[#e07a90]"] {
+  color: #be123c !important; /* Tailwind rose-700 */
+}
+[class*="text-[#ecf5f2]"] {
+  color: #2b1b1e !important; /* Very light color mapped to dark text */
+}
+
+/* Ensure active colored elements keep their bright text */
+.bg-\[\#c9536a\], .bg-\[\#c9536a\] *,
+.bg-\[\#9d4edd\], .bg-\[\#9d4edd\] *,
+.bg-rose-500, .bg-rose-500 *,
+.bg-emerald-500, .bg-emerald-500 *,
+.bg-amber-500, .bg-amber-500 *,
+.bg-rose-600, .bg-rose-600 *,
+.bg-\[\#8b4baa\], .bg-\[\#8b4baa\] *,
+.bg-rose-400, .bg-rose-400 *,
+.is-user-message, .is-user-message * {
+  color: #ffffff !important;
+}
+
+/* Support correct legibility inside selector options */
+select option {
+  background-color: #ffffff !important;
+  color: #2b1b1e !important;
+}
+
+/* Solid background overlays instead of transparent glass */
+.bg-white\/\[0\.045\], 
+.bg-white\/\[0\.04\], 
+.bg-white\/\[0\.035\], 
+.bg-white\/\[0\.03\], 
+.bg-white\/\[0\.025\], 
+.bg-white\/\[0\.02\], 
+.bg-white\/\[0\.015\], 
+.bg-white\/\[0\.01\],
+.bg-white\/40 {
+  background-color: #ffffff !important;
+  backdrop-filter: none;
+  box-shadow: 0 2px 8px rgba(43, 27, 30, 0.04) !important;
+}
+
+.border-white\/\[0\.08\], 
+.border-white\/\[0\.07\], 
+.border-white\/\[0\.06\], 
+.border-white\/\[0\.05\], 
+.border-white\/\[0\.04\], 
+.border-white\/\[0\.03\], 
+.border-white\/\[0\.02\],
+.border-white\/\[0\.015\] {
+  border-color: rgba(43, 27, 30, 0.08) !important;
+}
